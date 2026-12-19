@@ -1,3 +1,5 @@
+from pathlib import Path
+HERE = Path(__file__).parent  # repo folder, so the scripts run on any machine
 import pandas as pd
 import numpy as np
 import matplotlib
@@ -11,10 +13,10 @@ sns.set_style("whitegrid")
 plt.rcParams['figure.figsize'] = (10, 6)
 plt.rcParams['font.size'] = 11
 
-output_dir = '/Users/matthiasskopek/Downloads/group_project/plots'
+output_dir = HERE / 'plots'
 os.makedirs(output_dir, exist_ok=True)
 
-df = pd.read_excel('/Users/matthiasskopek/Downloads/group_project/bsds_telco_customer_churn_train.xlsx')
+df = pd.read_excel(HERE / 'bsds_telco_customer_churn_train.xlsx')
 
 # Color palette
 churn_colors = {'No': '#2ecc71', 'Yes': '#e74c3c'}

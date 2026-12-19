@@ -1,8 +1,10 @@
+from pathlib import Path
+HERE = Path(__file__).parent  # repo folder, so the scripts run on any machine
 import pandas as pd
 import numpy as np
 
 # Read the Excel file
-df = pd.read_excel('/Users/matthiasskopek/Downloads/group_project/bsds_telco_customer_churn_train.xlsx')
+df = pd.read_excel(HERE / 'bsds_telco_customer_churn_train.xlsx')
 
 print("=" * 60)
 print("DATASET OVERVIEW")
